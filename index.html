@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className+=' js';</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isaac Asamoah</title>
+<style>
+  :root{
+    --paper:#fcfbf8; --ink:#16181d; --soft:#5c6270; --faint:#9aa0ac;
+    --rule:#e6e4dd; --blue:#0f2fd8; --blue-soft:#e8ebfb;
+    --serif:ui-serif,"Iowan Old Style","Palatino",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font:17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue-soft)}
+  a:hover{border-bottom-color:var(--blue)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:66rem;margin:0 auto;padding:0 1.4rem}
+
+  /* ---------- masthead ---------- */
+  header{padding:3.2rem 0 4.5rem;border-bottom:1px solid var(--ink)}
+  .kicker{font:600 .72rem/1.6 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+          color:var(--blue);margin:0 0 1.8rem;overflow-wrap:anywhere}
+  h1{font:600 clamp(3.4rem,9vw,7.5rem)/0.98 var(--serif);letter-spacing:-.025em;
+     margin:0 0 1.6rem;text-wrap:balance}
+  .role{font:400 clamp(1.15rem,2.4vw,1.55rem)/1.35 var(--serif);font-style:italic;
+        color:var(--soft);max-width:38em;margin:0 0 2.2rem}
+  .role b{color:var(--ink);font-style:normal;font-weight:600}
+  .craft{font:400 .86rem/1.8 var(--mono);color:var(--soft);margin:0 0 2.6rem}
+  .craft span{white-space:nowrap}
+  .craft .dot{color:var(--blue);padding:0 .45em}
+  .contact{display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;
+           font:400 .82rem/1.7 var(--mono);color:var(--soft);
+           border-top:1px solid var(--rule);padding-top:1.3rem}
+  .contact div b{color:var(--ink);font-weight:600}
+
+  /* ---------- manifesto ---------- */
+  .manifesto{padding:4.5rem 0 1rem}
+  .manifesto .lead{font:400 clamp(1.35rem,2.8vw,1.9rem)/1.5 var(--serif);
+                   max-width:33em;margin:0 0 2.6rem;text-wrap:pretty}
+  .manifesto .lead em{font-style:italic;color:var(--blue)}
+  .creed{list-style:none;margin:0;padding:0;max-width:44em}
+  .creed li{position:relative;padding:0 0 1.35rem 2.2rem;color:var(--soft);font-size:1.02rem}
+  .creed li::before{content:"";position:absolute;left:.35rem;top:.62em;
+                    width:.55rem;height:.55rem;background:var(--blue)}
+  .creed li b{color:var(--ink);font-weight:600}
+
+  /* ---------- section scaffolding ---------- */
+  section{padding:4.2rem 0 1rem}
+  .sec-head{display:flex;align-items:baseline;gap:1.2rem;
+            border-top:1px solid var(--ink);padding-top:1rem;margin-bottom:2.6rem}
+  .sec-head h2{font:600 .78rem/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;margin:0}
+  .sec-head .n{font:600 .78rem/1 var(--mono);color:var(--blue)}
+
+  /* ---------- skills specimen ---------- */
+  .spec{display:grid;grid-template-columns:11rem 1fr;gap:.4rem 2.4rem;
+        padding:1rem 0;border-bottom:1px solid var(--rule)}
+  .spec:last-of-type{border-bottom:none}
+  .spec h3{font:600 .8rem/1.5 var(--mono);letter-spacing:.05em;margin:0;
+           color:var(--blue);text-transform:uppercase}
+  .spec p{margin:0;color:var(--soft);font-size:.98rem}
+  .spec p b{color:var(--ink);font-weight:600}
+
+  /* ---------- experience: the arc ---------- */
+  .era{display:grid;grid-template-columns:11rem 1fr;gap:0 2.4rem;
+       padding:3.2rem 0;border-top:1px solid var(--rule)}
+  .era:first-of-type{border-top:none;padding-top:1rem}
+  .when{position:sticky;top:2rem;align-self:start}
+  .when .yr{font:600 clamp(2.6rem,5vw,3.6rem)/1 var(--serif);letter-spacing:-.03em;
+            color:var(--ink);display:block}
+  .when .yr.now{color:var(--blue)}
+  .when .span{font:400 .76rem/1.6 var(--mono);color:var(--faint);display:block;margin-top:.5rem}
+  .who h3{font:600 clamp(1.5rem,3vw,2.1rem)/1.15 var(--serif);letter-spacing:-.01em;margin:0 0 .3rem}
+  .who .title{font:600 .95rem/1.5 var(--sans);color:var(--ink);margin:.2rem 0 .2rem}
+  .who .co-note{font:italic 400 .95rem/1.55 var(--serif);font-style:italic;color:var(--soft);
+                max-width:40em;margin:.4rem 0 1rem}
+  .who .plain{color:var(--soft);font-size:.98rem;max-width:44em;margin:.4rem 0 1rem}
+  .who .plain b{color:var(--ink)}
+  .klabel{font:600 .72rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+          color:var(--faint);margin:1.6rem 0 .9rem}
+  .hits{list-style:none;margin:0;padding:0;max-width:46em}
+  .hits li{position:relative;padding:0 0 1.05rem 1.6rem;color:var(--soft);font-size:.97rem}
+  .hits li::before{content:"—";position:absolute;left:0;color:var(--blue);font-weight:600}
+  .hits li b{color:var(--ink);font-weight:600}
+  .proj{margin:2.2rem 0 0;padding:1.4rem 0 0;border-top:1px dashed var(--rule)}
+  .proj h4{font:600 1.15rem/1.3 var(--serif);margin:0 0 .1rem}
+  .proj .pdate{font:400 .76rem/1.6 var(--mono);color:var(--faint);margin:0 0 .7rem}
+  .advis{margin-top:1.8rem;padding:1.1rem 1.3rem;background:var(--blue-soft);
+         border-left:3px solid var(--blue);max-width:44em}
+  .advis p{margin:0;font-size:.95rem;color:var(--ink)}
+  .advis b{font-weight:600}
+
+  /* extended history + on-page small entries */
+  .mini{display:grid;grid-template-columns:11rem 1fr;gap:0 2.4rem;
+        padding:1.3rem 0;border-top:1px solid var(--rule)}
+  .mini:first-of-type{border-top:none}
+  .mini .m-when{font:400 .8rem/1.8 var(--mono);color:var(--faint)}
+  .mini h3{font:600 1.1rem/1.4 var(--serif);margin:0}
+  .mini .m-role{font:600 .85rem/1.6 var(--sans);color:var(--blue)}
+  .mini p{margin:.25rem 0 0;color:var(--soft);font-size:.95rem;max-width:44em}
+
+  /* human coda */
+  .coda{padding:4.2rem 0 7rem}
+  .coda .human{list-style:none;margin:0;padding:0;max-width:44em}
+  .coda .human li{padding:.45rem 0;color:var(--soft);font-size:1rem;
+                  border-bottom:1px solid var(--rule)}
+  .coda .human li:last-child{border-bottom:none}
+  .coda .human b{color:var(--ink);font-weight:600}
+  .coda .cubesat b{color:var(--blue)}
+  .updot{color:var(--blue);font-weight:700}
+
+  /* reveal — JS-gated so no-JS contexts (Quick Look, mail) see everything */
+  .js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .js .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    .js .rv{opacity:1;transform:none;transition:none}
+  }
+
+  /* mobile */
+  @media (max-width: 44rem){
+    .era,.mini,.spec{grid-template-columns:1fr;gap:.3rem}
+    .when{position:static;display:flex;align-items:baseline;gap:1rem;margin-bottom:.8rem}
+    .when .span{margin-top:0}
+    header{padding:2.2rem 0 3rem}
+  }
+  @media print{
+    @page{margin:0}
+    html,body{background:var(--paper) !important;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{font-size:12px;padding:0}
+    .wrap{max-width:none;padding:0 14mm}
+    header{padding-top:14mm}
+    .coda{padding-bottom:14mm}
+    .js .rv{opacity:1;transform:none}
+    .when{position:static}
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <p class="kicker">Curriculum Vitae · Gold Coast, QLD</p>
+  <h1>Isaac<br>Asamoah</h1>
+  <p class="role"><b>Senior AI Engineer</b> — Agent Systems, Evaluation &amp; Production Voice/Text AI</p>
+  <p class="craft"><span>Context engineering</span> <span class="dot">·</span> <span>Agentic design</span> <span class="dot">·</span> <span>Python Async</span> <span class="dot">·</span> <span>Java/Spring Boot</span> <span class="dot">·</span> <span>Twilio Voice</span> <span class="dot">·</span> <span>Next.js</span></p>
+  <div class="contact">
+    <div><b>Gold Coast, QLD</b> | Australian Citizen</div>
+    <div><a href="mailto:isaacasamoah@gmail.com">isaacasamoah@gmail.com</a> | +61 494 182 675</div>
+    <div>LinkedIn: <a href="https://linkedin.com/in/isaac-asamoah">linkedin.com/in/isaac-asamoah</a> | Blog: <a href="https://blog.isaacasamoah.com">blog.isaacasamoah.com</a> | GitHub: <a href="https://github.com/isaacasamoah">github.com/isaacasamoah</a></div>
+  </div>
+</header>
+
+<div class="manifesto wrap rv">
+  <p class="lead">Senior AI engineer with a decade in the field, moving from classic ML into
+  production agentic systems across both real-time voice and async text, and the evaluation
+  tooling that makes agent quality <em>provable rather than a matter of opinion</em>.</p>
+  <ul class="creed">
+    <li>At <b>Sophiie AI</b>, architected and solely built the production voice runtime for an
+      autonomous consumer-facing platform that answers business phone calls, holds live
+      conversations, transfers callers and books jobs, then designed the multimodal post-call
+      pipeline, the inference-failover strategy, and the quality systems that backstop it.</li>
+    <li>Built and shipped an <b>8-dimension multi-model LLM-judge call grader</b> driving
+      platform-wide prompt and config tuning, plus a defence-in-depth anti-hallucination
+      architecture that closed out three production incidents of model-invented customer data.</li>
+    <li>Built two AI product divisions: ARQ Group's first, rising to Principal, then founded
+      Mantel Group's and grew it to $1.5M+ revenue in six months — as Principal, then Head of
+      Product, keeping a 20% coding load throughout — before <b>choosing to go hands-on
+      again</b> as a builder and fractional CTO for strategic engagements.</li>
+    <li>Strongest in <b>async orchestration, multi-provider LLM routing, and reliability
+      engineering</b>: systems that take a punch in production without failing silently. Care
+      about solving the real problem, shipping fast, and measuring everything.</li>
+  </ul>
+</div>
+
+<section class="wrap rv" id="skills">
+  <div class="sec-head"><span class="n">01</span><h2>Skills</h2></div>
+  <div class="spec">
+    <h3>Production Voice &amp; Agent Systems</h3>
+    <p>TypeScript, Python (async/await), FastAPI, Java/Spring Boot (applied, Enrola prototype),
+    Twilio (Voice, STT, TTS), LiveKit, WebSockets, PostgreSQL, Docker, Kubernetes (EKS), AWS
+    (Lambda, S3, ECS), Railway, Vercel</p>
+  </div>
+  <div class="spec">
+    <h3>LLMs &amp; Evaluation</h3>
+    <p>Multi-provider LLM orchestration (OpenAI, Anthropic Claude, Gemini), context engineering,
+    RAG, agentic design, LLM-as-judge evaluation design, deterministic and model-based eval
+    pipelines, constitutional AI, fine-tuning (Llama 3, BERT, LoRA/PEFT), PyTorch, Transformers
+    (Hugging Face), LangChain, LlamaIndex</p>
+  </div>
+  <div class="spec">
+    <h3>AI Infrastructure &amp; Inference</h3>
+    <p>Multi-provider inference orchestration with automatic failover (Anthropic, Gemini,
+    OpenAI); model serving as stateless APIs (AWS Lambda, ECS Fargate, EKS); cost-aware provider
+    routing; idempotent and crash-safe distributed execution; CloudWatch observability;
+    MLOps/LLMOps (CI/CD, monitoring)</p>
+  </div>
+  <div class="spec">
+    <h3>Leadership</h3>
+    <p>Product strategy, technical architecture, cross-functional collaboration, mentoring,
+    agile delivery</p>
+  </div>
+</section>
+
+<section class="wrap" id="experience">
+  <div class="sec-head rv"><span class="n">02</span><h2>Professional Experience</h2></div>
+
+  <div class="era rv">
+    <div class="when"><span class="yr now">Now</span><span class="span">Dec 2025 — Present</span></div>
+    <div class="who">
+      <h3>Sophiie AI</h3>
+      <p class="co-note">A consumer-facing AI voice platform that autonomously answers business
+      phone calls, holds live conversations, transfers callers and books jobs.</p>
+      <p class="title">Senior AI Engineer, Voice Platform Infrastructure</p>
+      <p class="plain"><b>Responsibilities:</b> I own the production real-time voice runtime
+      end-to-end, from the live-call pipeline through the post-call processing that turns each
+      conversation into structured business outcomes. I set the execution-boundary and
+      inference-routing architecture and own the platform's reliability and quality systems.</p>
+      <p class="plain"><b>Technology Landscape:</b> I work across TypeScript, LiveKit Agents/SIP,
+      Ultravox, Deepgram and ElevenLabs, with multi-model inference orchestration across
+      Anthropic, Gemini and OpenAI, on AWS Lambda/SST, Trigger.dev, Zod and Langfuse. I am
+      primary author of three core production subsystems (the live channel-agent runtime, the
+      post-call extraction and workflow engine, and the live-agent prompt/context layer) and a
+      major contributor to the external-agent runtime.</p>
+      <p class="klabel">Key Contributions</p>
+      <ul class="hits">
+        <li><b>Architected and solely built</b> the embedded "channel agent," the in-process
+          LiveKit/SIP runtime running every live inbound call, unifying a modular
+          STT-to-LLM-to-TTS pipeline and an Ultravox speech-to-speech pipeline behind a single
+          typed event interface, so transcript collection, tool-call recording and termination
+          are handled once regardless of underlying substrate.</li>
+        <li><b>Replaced</b> a callback-based host with a typed, validated execution boundary that
+          pre-resolves all transfer routing at compose-time, so the live-call path does zero
+          database work mid-conversation, with a typed tool definition that structurally
+          prevents the model from naming a destination that does not exist.</li>
+        <li><b>Engineered</b> LLM and TTS fallback chains (Anthropic to Google to OpenAI) with
+          tuned per-attempt timeouts, making provider redundancy a first-class property of the
+          serving path so a transient outage at any single model or voice provider can no longer
+          drop a live customer call.</li>
+        <li><b>Designed</b> a defence-in-depth anti-hallucination architecture (a hardened
+          extraction prompt plus a pipeline-level validity gate that degrades to a phone-only
+          lead rather than a fabricated record), built to prevent recurrence of three production
+          incidents of model-invented customer data from silent recordings.</li>
+        <li><b>Built</b> the multimodal post-call pipeline from scratch: a Gemini audio-to-JSON
+          extraction engine (in a hand-labelled comparison I ran, its transcript produced the
+          correct value in 83 of 88 cases where it disagreed with the prior STT system) feeding
+          a crash-safe workflow engine, then led the redesign consolidating the cascade into a
+          single idempotent serverless host serving both new and legacy agent paths.</li>
+        <li><b>Stood up</b> the platform's quality and test infrastructure: clone-registry and
+          phone-pool schemas that reproduce production voice-agent bugs in isolated multi-tenant
+          dev environments on real numbers, plus an <b>8-dimension multi-model LLM-judge call
+          grader</b> (audio as ground truth, deterministic latency maths) that drives
+          platform-wide prompt and config tuning.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="era rv">
+    <div class="when"><span class="yr">2023</span><span class="span">Jan 2023 — Present</span></div>
+    <div class="who">
+      <h3>Contracts</h3>
+      <p class="title">Senior AI/ML Engineer &amp; Fractional CTO</p>
+
+      <div class="proj">
+        <h4>Enrola Prototype, Agentic Lead-Conversation System (Java/Spring Boot)</h4>
+        <p class="pdate">Jul 2026</p>
+        <p class="plain">Open-source project I built independently to prove I could operate in a
+        Java/Spring Boot + Postgres agent stack and hit a demanding async-conversation brief. An
+        AI agent receives a lead, holds an adaptive SMS-shaped conversation, and confirms a
+        booking, with <b>Java owning every legal conversation state</b> and the model permitted
+        to propose, never decide.</p>
+        <ul class="hits">
+          <li><b>Built</b> a deterministic pre-send gate that rejects any proposed message with
+            unsupported prices, dates or claims unless traced to system-of-record data, with an
+            anti-self-whitelisting rule preventing a previously sent price from being silently
+            repeated.</li>
+          <li><b>Built</b> a two-axis evaluator: <b>deterministic guardrails</b> scoring the sent
+            artifact, plus an <b>LLM-judge</b> scoring six conversational dimensions, kept
+            structurally separate so a guardrail failure and a judge score are never averaged
+            into one false signal.</li>
+          <li><b>Verified</b> under adversarial load: a live prompt-injection attempt produced a
+            compliant reply with nothing sent, while a synthetic fabricated price was caught as
+            a guardrail failure. Backed by 57 backend tests and 41 commits across 16
+            independently reviewed workstreams in three days.</li>
+          <li>GitHub: <a href="https://github.com/isaacasamoah/enrola-java-prototype">github.com/isaacasamoah/enrola-java-prototype</a></li>
+        </ul>
+      </div>
+
+      <div class="proj">
+        <h4>VoyagerShell, AI Collaboration Platform</h4>
+        <p class="pdate">Dec 2025 — Present</p>
+        <p class="plain">My own product, live in production with real daily users: a personal AI
+        collaboration platform where each person has a private, named AI with memory that
+        compounds over time. <b>Multi-model routing</b> across Claude, OpenAI and Gemini on an
+        <b>event-sourced PostgreSQL substrate</b>.</p>
+        <ul class="hits">
+          <li><b>Architected</b> three agent classes on one event-sourced core: a streaming
+            conversational agent composing 21 retrieval and action tools, an event-driven
+            enrichment agent using bounded-lease and immutable-outcome semantics so retries are
+            safe and no failure is silent, and async background research agents surfacing
+            results over Realtime.</li>
+          <li><b>Shipped</b> a topic-identity design on cosine similarity that passed six review
+            rounds, then watched live embeddings falsify it. Built a 666-pair labelled corpus,
+            ran three measured experiments, and found embeddings rank well but classify poorly,
+            so <b>redesigned</b> to an embeddings-shortlist-then-model-decides pipeline. Result:
+            <b>F1 0.969 with zero false merges</b> (prompt framing alone moved F1 from 0.862 to
+            0.935, worth more than model choice).</li>
+          <li><b>Built</b> an anti-hallucination reconciler that compares what the agent claimed
+            it did against the tool calls it actually made after every reply, executing
+            forgotten actions and repairing false claims.</li>
+          <li>Sole author, AI-agent-assisted under spec-gate and adversarial-review discipline:
+            ~32,000 lines of TypeScript, 415 tests, 72 database migrations.</li>
+        </ul>
+      </div>
+
+      <div class="advis">
+        <p><b>Key Advisory:</b> Advised Careersy (career coaching startup) on conversational AI
+        strategy, onboarding as Voyager's first pilot community. Provided strategic guidance to
+        Wrapped and The Mad Ones on AI product development, technical roadmaps and go-to-market
+        strategy.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="era rv">
+    <div class="when"><span class="yr">2021</span><span class="span">Jan 2021 — Dec 2022</span></div>
+    <div class="who">
+      <h3>Mantel Group</h3>
+      <p class="co-note">An Australian technology consultancy (~850 employees, ~AUD $180M
+      revenue) specialising in AI-driven data, cloud and digital transformation as a Google
+      Cloud and AWS Premier Partner.</p>
+      <p class="plain">I held two roles at Mantel Group.</p>
+
+      <div class="proj">
+        <h4>Head of Product &amp; Senior ML Engineer</h4>
+        <p class="pdate">Dec 2021 — Dec 2022</p>
+        <p class="klabel">Key Contributions</p>
+        <ul class="hits">
+          <li><b>Designed</b> a modular NLP/OCR/CV platform that let us deliver new ML solutions
+            4-6x faster across enterprise clients; this repeatable architecture became the
+            backbone of the new AI product division I founded, directly enabling <b>$1.5M+
+            revenue in 6 months</b> across Australia Post, Medibank, RACV and IDP.</li>
+          <li><b>Led a team of 10</b> to design, build and deploy Transformer-based NLP pipelines
+            (BERT, RoBERTa) served as stateless APIs on AWS (Lambda, S3, ECS Fargate, EKS) and
+            Docker, <b>cutting manual document processing costs 75%</b>; validated that transfer
+            learning reached 95%+ accuracy with 10x less training data, a pattern reused across
+            6+ subsequent projects.</li>
+          <li><b>Achieved $0.5M ARR and $1M+ pipeline</b> through product-led growth, introducing
+            a metrics-driven agile framework and cross-functional alignment across ML, product
+            and engineering.</li>
+          <li><b>Maintained 20% hands-on coding time</b> while scaling the team, building
+            internal ML tooling, running code reviews and establishing MLOps best practices
+            (CI/CD, monitoring, deployment).</li>
+        </ul>
+      </div>
+
+      <div class="proj">
+        <h4>Principal Data Science Consultant &amp; Technical Lead</h4>
+        <p class="pdate">Jan 2021 — Dec 2021</p>
+        <p class="klabel">Key Contributions</p>
+        <ul class="hits">
+          <li><b>Delivered a $1.5M+ enterprise contract</b> (Anglo American) through end-to-end
+            customer validation, running stakeholder workshops across 4 mining sites to surface
+            operational pain points, then designing a proof-of-concept addressing their
+            highest-cost bottleneck; this discovery-first approach became standard practice for
+            subsequent enterprise deals.</li>
+          <li><b>Directed an ML innovation lab</b> for a Big 4 bank (ANZ), leading design sprints
+            and stakeholder alignment across 5 business units and establishing shared success
+            metrics that <b>reduced scope creep by 40%</b> and accelerated sign-off from weeks
+            to days.</li>
+          <li><b>Led technical architecture</b> for a production ML platform (Thea) on Kubernetes
+            (EKS), designing secure data pipelines, containerised Hugging Face models and
+            monitoring (Prometheus, Grafana, CloudWatch); chose containerised microservices for
+            independent model versioning and rollback, a pattern reused across 8+ subsequent
+            client deployments.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="era rv">
+    <div class="when"><span class="yr">2019</span><span class="span">Apr 2019 — Dec 2020</span></div>
+    <div class="who">
+      <h3>ARQ Group</h3>
+      <p class="co-note">A 560-person digital consultancy (AUD $118M, acquired by NCS Group
+      2022) delivering cloud and data transformation for Australian government and enterprise
+      clients.</p>
+      <p class="title">Principal Data Scientist &amp; Technical Lead</p>
+      <p class="klabel">Key Contributions</p>
+      <ul class="hits">
+        <li><b>Founded</b> ARQ's AI product organisation — the team that built both products
+          below — and rose to Principal leading its delivery.</li>
+        <li><b>Developed</b> an AI-powered alert triage platform <b>cutting incident response
+          time 60%</b> using NLP classification models (PyTorch) on containerised microservices
+          with auto-scaling; the architecture handled 10x load surges without manual
+          intervention and was adopted across 3 enterprise clients.</li>
+        <li><b>Delivered</b> fintech NLP models extracting structured data from <b>100K+ policy
+          documents</b> using Transformers (BERT) on AWS Lambda, reaching 95%+ accuracy at 3x
+          faster inference and 5x lower infrastructure spend.</li>
+        <li><b>Championed</b> a PoC-to-MVP-to-production pipeline strategy <b>improving
+          deployment velocity 40%</b>, establishing MLOps best practices and reducing
+          time-to-production from 6 months to 8 weeks.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap rv" id="history">
+  <div class="sec-head"><span class="n">03</span><h2>Extended Career History</h2></div>
+  <div class="mini">
+    <div class="m-when">2017 — 2019</div>
+    <div>
+      <h3>Gameloft <span class="m-role">· Data Scientist</span></h3>
+      <p>Established the data science capability for a mobile gaming studio; built gameplay
+      simulators using finite state machines and predictive models for player retention.</p>
+    </div>
+  </div>
+  <div class="mini">
+    <div class="m-when">2015 — 2017</div>
+    <div>
+      <h3>Sugar Research Australia <span class="m-role">· Biometrician</span></h3>
+      <p>Led the transition to ML-driven analytics for agricultural yield optimisation;
+      developed predictive models for crop performance.</p>
+    </div>
+  </div>
+  <div class="mini">
+    <div class="m-when">2011 — 2015</div>
+    <div>
+      <h3>Intergen <span class="m-role">· Risk Analyst</span></h3>
+      <p>Automated financial risk models and simulation reporting; built Monte Carlo simulation
+      tools for portfolio risk assessment.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap rv" id="education">
+  <div class="sec-head"><span class="n">04</span><h2>Education</h2></div>
+  <div class="mini">
+    <div class="m-when">2005</div>
+    <div>
+      <h3>BSc, Applied Mathematics</h3>
+      <p>University of Southern Queensland, Australia</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap rv" id="impact">
+  <div class="sec-head"><span class="n">05</span><h2>Social Impact &amp; Community Leadership</h2></div>
+  <p class="plain" style="max-width:44em;color:var(--soft)">Founded the <b style="color:var(--ink)">Cherry
+  Gully Youth Mentorship Program</b> (2023-2024) and the <b style="color:var(--ink)">Goshen
+  Retreats</b> wellness program, supporting vulnerable young people and local community
+  wellbeing.</p>
+</section>
+
+<section class="wrap rv coda" id="hobbies">
+  <div class="sec-head"><span class="n">06</span><h2>Hobbies &amp; Interests</h2></div>
+  <ul class="human">
+    <li><b>Comics:</b> Watchmen, Saga of the Swamp Thing, The Dark Knight Returns</li>
+    <li><b>Gaming:</b> Overwatch 2, Zelda: Tears of the Kingdom, Outer Wilds</li>
+    <li class="cubesat"><b>Space:</b> Working toward launching a Cubesat into space with my
+      software onboard <span class="updot">↑</span></li>
+  </ul>
+</section>
+
+<script>
+  (function(){
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var els = document.querySelectorAll(".rv");
+    if (reduce || !("IntersectionObserver" in window)) {
+      els.forEach(function(e){ e.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    els.forEach(function(e){ io.observe(e); });
+  })();
+</script>
+</body>
+</html>
